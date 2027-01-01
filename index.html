@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; media-src 'self' file: blob:; font-src 'self' file: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="GeoRel combines body shape, garment geometry and motion for human replacement in video. Explore the Complex-Garment Dataset and synchronized results from eight methods on 10 reference and motion pairs.">
+<title>GeoRel: Geometry Beyond Pose for Human Replacement with Human–Garment Geometry and Relations</title>
+<link rel="icon" href="assets/mark.svg?v=dress1" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="cases.js?v=3"></script><script defer src="app.js?v=5"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-2 1.8-1l14 8q1.5 1 0 2l-14 8q-1.8 1-1.8-1z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/></symbol>
+</svg>
+<main>
+<section class="showcase">
+<div class="wrap">
+<h1><em>GeoRel:</em> Geometry Beyond Pose <span class="nonbreak">for Human Replacement</span> <span class="titleLine"><span class="nonbreak">with Human–Garment</span> Geometry and Relations</span></h1>
+<section id="dataset" aria-labelledby="datasetTitle">
+<h2 id="datasetTitle">Complex-Garment Dataset</h2>
+<p>Our dataset contains 3,835 videos featuring diverse garment styles and a wide range of challenging movements.</p>
+<noscript>Enable JavaScript to play the dataset clips and explore the comparisons.</noscript>
+<div class="gallery-shell" role="region" aria-label="Complex-Garment Dataset clips">
+<div id="gallery"></div>
+<button class="round prev" aria-label="Previous dataset clips" id="heroPrev"><svg><use href="#i-left"/></svg></button>
+<button class="round next" aria-label="Next dataset clips" id="heroNext"><svg><use href="#i-right"/></svg></button>
+</div>
+<div class="gallery-meta"><button class="plain" id="galleryPlay"></button>
+<div id="dots" aria-label="Dataset pages"></div>
+</div>
+</section>
+</div>
+</section>
+<section class="block tinted" id="abstract" aria-labelledby="abstractTitle">
+<div class="wrap">
+<h2 id="abstractTitle">Abstract</h2>
+<p>Human replacement in videos aims to transfer a reference person’s identity and appearance while preserving the driving motion and scene. Existing methods often overlook geometric mismatches between subjects, causing distorted silhouettes, shortened garments, and unintended foot exposure. We propose GeoRel, which jointly models human geometry, garment geometry, and their spatial relations. Our Dense Human Geometry Conditioning Adapters combine the reference body shape with the driving motion to augment sparse skeletal guidance with dense 3D cues. Our Garment Geometry and Relation Preservation module uses reference garment depth and surface normals to capture garment structure. Body-relative relation modeling and holistic human–garment geometry readout supervision preserve relative length and body coverage. We further construct a Complex-Garment Dataset and Benchmark featuring diverse garments, challenging motions, and garment-specific metrics. Experiments on cross-identity replacement and self-driven reconstruction show that GeoRel better preserves body shape and garment structure while maintaining motion fidelity.</p>
+</div>
+</section>
+<section class="block" id="pipeline" aria-labelledby="pipelineTitle">
+<div class="wrap">
+<h2 id="pipelineTitle">Pipeline</h2>
+<button class="figure" id="figure" aria-label="Enlarge pipeline diagram"><img src="assets/pipeline.png" alt="GeoRel pipeline. Reference body shape and driving motion provide depth and normals. A second branch transfers garment geometry and waist, hem and foot relations to the video diffusion model." loading="lazy"><span><svg><use href="#i-expand"/></svg></span></button>
+<div class="columns">
+<div>
+<h3>Dense Human Geometry Conditioning</h3>
+<p>GeoRel combines the reference person’s SMPL-X body shape with the driving pose in each frame. Two adapters use the resulting depth and surface normal maps to guide video generation.</p>
+</div>
+<div>
+<h3>Reference Garment Geometry Conditioning</h3>
+<p>GeoRel extracts depth and surface normals within the reference garment mask. Depth captures the garment’s overall shape and extent, while surface normals capture folds and wrinkles.</p>
+</div>
+<div>
+<h3>Body-relative Garment Relation Modeling</h3>
+<p>Human-Garment Relation Extraction locates the waist, hem and feet in the reference image. Body-relative Relation Transfer uses their relative positions to estimate the hem height in each driving frame.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="block tinted" id="compare" aria-labelledby="compareTitle">
+<div class="wrap">
+<div class="sectionTitle"><h2 id="compareTitle">Video comparisons</h2>
+</div>
+<section id="human-body-shape" class="comparison" data-group="body" aria-labelledby="bodyTitle">
+<h3 id="bodyTitle">Human Shape</h3>
+</section>
+<section id="complex-garments" class="comparison" data-group="garment" aria-labelledby="garmentTitle">
+<h3 id="garmentTitle">Complex Garments</h3>
+</section>
+</div>
+</section>
+<template id="playbackTemplate">
+<div class="transport">
+<button type="button" class="round solid play"></button>
+<progress max="1" value="0" aria-label="Playback progress"></progress>
+</div>
+</template>
+<template id="comparisonTemplate">
+<div class="viewer">
+<div class="choice">
+<div class="step"><button class="round prevCase" aria-label="Previous case"><svg><use href="#i-left"/></svg></button>
+<div class="caseTitle" aria-live="polite"></div>
+<button class="round nextCase" aria-label="Next case"><svg><use href="#i-right"/></svg></button></div>
+</div>
+<div class="stage" role="group" aria-label="All methods"></div>
+<p class="status" role="status"></p>
+</div>
+</template>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogHead"><h3 id="dialogTitle"></h3><button class="round" aria-label="Close dialog" id="close"><svg><use href="#i-close"/></svg></button></div><div id="inside"></div></dialog>
+</body></html>
